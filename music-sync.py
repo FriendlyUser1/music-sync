@@ -73,8 +73,8 @@ def main(
         if ignore and flac_dir.name in ignore:
             continue
 
-        mp3_dir = mp3_library / flac_dir.name.replace(" [FLAC]", "")
-        mp3_dir_alt = mp3_library / flac_dir.name.replace("FLAC", "320")
+        mp3_dir = mp3_library / flac_dir.name.replace("FLAC", "320")
+        mp3_dir_alt = mp3_library / flac_dir.name.replace(" [FLAC]", "")
 
         if mp3_dir.exists() or mp3_dir_alt.exists():
             continue
