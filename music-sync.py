@@ -96,8 +96,7 @@ def main(
 
         if not success:
             parser.error(f"Problem finding extra files:\n{output}")
-
-        if success and output != "":
+        elif output != "":
             success, output = run_find(["log", "cue", "m3u", "toc"], mp3_library, True)
 
             if success:
@@ -110,9 +109,8 @@ def main(
 
         if not success:
             parser.error(f"Problem finding cover images:\n{output}")
-
-        if success and output != "":
-            success, output = run_find(["jpg", "jpeg", "png"], mp3_library, False)
+        elif output != "":
+            success, output = run_find(["jpg", "jpeg", "png"], mp3_library, True)
 
             if success:
                 print("Successfully deleted cover images.")
